@@ -7,5 +7,5 @@ spec:
   serviceAccountName: roboshop-secret-reader
   containers:
   - name: aws-cli
-    image: amazon/aws-cli
+    image: amazon/aws-cli # we have to give / or we will get imagepulleror.
     command: ["sleep","2000"]

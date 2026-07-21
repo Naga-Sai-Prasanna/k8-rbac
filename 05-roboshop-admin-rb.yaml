@@ -1,3 +1,5 @@
+# first create user in aws
+
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -9,11 +11,11 @@ subjects:
   apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role 
-  name: roboshop-admin  
+  name: roboshop-admin # rolename
   apiGroup: rbac.authorization.k8s.io
 
 ---
-# cluster role binding
+# cluster
 
 apiVersion: rbac.authorization.k8s.io/v1
 # This cluster role binding allows anyone in the "manager" group to read secrets in any namespace.
@@ -21,7 +23,7 @@ kind: ClusterRoleBinding
 metadata:
   name: roboshop-cluster-reader
 subjects:
-- kind: user
+- kind: User
   name: phani # Name is case sensitive
   apiGroup: rbac.authorization.k8s.io
 roleRef:
